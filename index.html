@@ -67,20 +67,19 @@ details{border-bottom:1px solid #b9bda9;padding:14px 0}summary{font:21px "Bree S
 .visor .x{top:14px;right:14px}.visor .ant{left:12px;bottom:18px}.visor .sig{right:12px;bottom:18px}
 @media(max-width:760px){.caja{grid-template-columns:1fr}.barra span a:not(.btn){display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-body{background:#14281c}
-section{color:#fdf6e8}section h2,summary,.nota{color:#ffd45c}section a:not(.btn){color:#ffe29a}
-#cabanas{background:repeating-linear-gradient(0deg,transparent 0 78px,rgba(0,0,0,.35) 78px 81px),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 13px,rgba(0,0,0,.08) 13px 16px,transparent 16px 37px),linear-gradient(#6b3f24,#4a2a17)}
-.rio{background:radial-gradient(120% 60% at 80% 0,#1f8a7e,transparent 70%),linear-gradient(160deg,#0f5e63,#0a3340)}
-#comida{background:radial-gradient(90% 60% at 10% 100%,#c4532c,transparent 70%),linear-gradient(150deg,#96291f,#6d1a1c);position:relative;padding-top:96px}
-#comida:before{content:"";position:absolute;top:0;left:0;right:0;height:42px;background:linear-gradient(135deg,#f2c230 25%,transparent 25%) -21px 0/42px 42px,linear-gradient(225deg,#f2c230 25%,transparent 25%) -21px 0/42px 42px,linear-gradient(315deg,#2b8f86 25%,transparent 25%) 0 0/42px 42px,linear-gradient(45deg,#d9588a 25%,transparent 25%) 0 0/42px 42px}
-.menu{border-color:#ffd45c}
-.noche{background:radial-gradient(circle,#ffe7a3 0 2px,rgba(255,200,90,.35) 4px,transparent 12px) 0 0/90px 70px repeat-x,linear-gradient(#2a1745,#120b22)}.noche h2{color:#ffb3c7}
-#eventos{background:radial-gradient(ellipse 26px 11px at 30% 35%,rgba(150,200,90,.13) 98%,transparent) 0 0/130px 110px,radial-gradient(ellipse 11px 26px at 70% 70%,rgba(90,170,110,.14) 98%,transparent) 0 0/130px 110px,linear-gradient(150deg,#2f6b3a,#173d26)}
-section:has(.nota){background:linear-gradient(135deg,#f6c945,#e8942f);color:#2b1a0c}section:has(.nota) .nota{color:#2b1a0c;font-size:96px}section:has(.nota) a{color:#2b1a0c}
-.reserva{background:radial-gradient(80% 70% at 100% 0,#3f7fb5,transparent 70%),linear-gradient(160deg,#24527f,#152f52)}
-.tipos button{color:#fff;border-color:#fff}.tipos button[aria-pressed=true]{background:#ffd45c;border-color:#ffd45c;color:#152f52}.globo{color:#22261f}
-#dudas{background:linear-gradient(160deg,#8c2f55,#5a1d3d)}details{border-color:rgba(255,255,255,.3)}
-#llegar{background:linear-gradient(#1f3a28,#0f2016)}
+html{background:#1b140e}body{background:none;color:#fdf3e1}
+.fondo{position:fixed;inset:0;z-index:-1;overflow:hidden}.fondo i{position:absolute;inset:-24px;background:center/cover;opacity:0;transition:opacity 1.2s;filter:blur(3px)}.fondo i.ver{opacity:1}.fondo:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(35,22,10,.45),rgba(18,26,14,.65))}
+section,section[id],section[class]{background:none;padding:18px 0;color:#fdf3e1}#comida:before{content:none}#comida{padding-top:18px}
+section>.w{position:relative;width:calc(100% - 20px);padding:32px 20px;border-radius:32px;border:1px solid rgba(255,228,185,.4);background:radial-gradient(420px circle at var(--x,20%) var(--y,0%),rgba(255,240,210,.22),transparent 60%),linear-gradient(140deg,rgba(150,95,50,.34),rgba(45,28,14,.5));-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -14px 34px rgba(190,120,55,.22),0 22px 50px rgba(0,0,0,.4)}
+section h2,section summary,section .nota,.noche h2,.rio h2{color:#ffe0a3}section a:not(.btn){color:#ffd98a}section:has(.nota) .nota{color:#ffe0a3}
+section img{border-radius:18px;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.btn{color:#2a1707;border-radius:40px;border:1px solid rgba(255,240,200,.7);background:repeating-linear-gradient(95deg,rgba(120,65,20,.16) 0 2px,transparent 2px 9px,rgba(255,255,255,.14) 9px 11px,transparent 11px 23px),linear-gradient(#ffd98a,#d99a45);box-shadow:inset 0 2px 2px rgba(255,255,255,.7),inset 0 -4px 8px rgba(120,60,10,.45),0 6px 16px rgba(0,0,0,.35)}
+nav a{box-shadow:inset 0 2px 2px rgba(255,255,255,.5)}nav:before{background:repeating-linear-gradient(90deg,#5a3618 0 3px,#6e4522 3px 7px)}
+.barra{top:8px;left:8px;right:8px;border-radius:40px;background:rgba(60,38,18,.55);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border:1px solid rgba(255,228,185,.4);transform:translateY(-150%)}.avance{left:28px;bottom:2px;max-width:calc(100% - 56px);border-radius:4px}
+.tipos button{color:#fdf3e1;border:1px solid rgba(255,228,185,.55);border-radius:30px;background:rgba(255,240,210,.1)}.tipos button[aria-pressed=true]{background:#ffd98a;border-color:#ffd98a;color:#2a1707}
+.campos input,.cuantos button{border-radius:14px;background:rgba(255,248,235,.9);border:1px solid rgba(255,255,255,.6)}
+.globo{color:#22261f;border-radius:22px 22px 4px 22px}.menu{border-color:#e6bd7c;border-radius:20px}details{border-color:rgba(255,228,185,.3)}
+footer{background:rgba(40,24,12,.7);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);margin-top:18px;padding-bottom:90px}
 </style></head><body><div class="barra"><b>Villa Encantada</b><span><a href="#cabanas">Cabañas</a><a href="#comida">Restaurante</a><a href="#eventos">Eventos</a><a class="btn" href="#reservar">Reservar</a></span><i class="avance"></i></div>
 <header><img class="" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4-I69CppzHKUn4Gknabj9WcuiDP6m_khmFVEojucPLr8FCHWbUSvMAnDFQgSbLCrJEkkA_XkeBrUgNMsbDLFmlMIdOyNMb_cShtJz1CtGmDQ-Y9YRRB8h2YbdD0fKaQXqKSAl9=w1600" alt="Cabañas de madera entre los árboles" referrerpolicy="no-referrer">
 <div class="w"><div><span class="estado">Todos los días de 9 a 8</span><h1>Villa Encantada</h1>
@@ -176,4 +175,11 @@ const armar=()=>{const dia=f.value?new Date(f.value+'T12:00').toLocaleDateString
 $$('.tipos button').forEach(b=>b.onclick=()=>{tipo=b.textContent;$$('.tipos button').forEach(o=>o.setAttribute('aria-pressed',o===b));if(tipo==='Cena para dos')p.value=2;armar()});
 $$('[data-n]').forEach(b=>b.onclick=()=>{p.value=Math.max(1,Math.min(200,(parseInt(p.value)||1)+ +b.dataset.n));armar()});
 [f,p,n,m].forEach(e=>e.oninput=armar);armar();
+})()</script><script>(function(){
+const f=document.createElement('div');f.className='fondo';f.setAttribute('aria-hidden','true');document.body.prepend(f);
+const secs=[...document.querySelectorAll('section')];
+const capas=secs.map(s=>{const im=s.querySelector('img'),c=document.createElement('i');if(im)c.style.backgroundImage='url("'+im.src+'")';f.append(c);return c});
+const poner=()=>{let n=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.55)n=i});while(n>0&&!capas[n].style.backgroundImage)n--;capas.forEach((c,i)=>c.classList.toggle('ver',i===n))};
+addEventListener('scroll',poner,{passive:true});poner();
+document.querySelectorAll('section>.w').forEach(w=>w.addEventListener('pointermove',e=>{const r=w.getBoundingClientRect();w.style.setProperty('--x',e.clientX-r.left+'px');w.style.setProperty('--y',e.clientY-r.top+'px')}));
 })()</script></body></html>
