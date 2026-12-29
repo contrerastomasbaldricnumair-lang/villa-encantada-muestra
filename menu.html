@@ -63,7 +63,57 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const suma=l=>l.reduce((a,i)=>a+i.n*i.precio,0);
 const renglon=i=>`<div class="linea"><span>${i.n} × ${esc(i.nombre)}${i.nota?`<br><small>${esc(i.nota)}</small>`:''}</span><span>$${i.n*i.precio}</span></div>`;
 const api=async(ruta,cuerpo,token,metodo)=>{const r=await fetch(U+ruta,{method:metodo||(cuerpo?'POST':'GET'),headers:{apikey:K,Authorization:'Bearer '+(token||K),'Content-Type':'application/json'},body:cuerpo?JSON.stringify(cuerpo):undefined});const t=await r.text(),j=t?JSON.parse(t):null;if(!r.ok){const e=new Error((j&&(j.message||j.msg||j.error_description))||'Error');e.estado=r.status;throw e}return j};
-
+addEventListener('hashchange',()=>location.reload());
+if(location.hash==='#cocina'){document.title='Cocina, Villa Encantada';
+let sesion=null,ordenes=[],pest=0,vistas=null,audio=null,falla='',nuevo='';
+const activar=()=>{try{audio=audio||new AudioContext();if(audio.state!=='running')audio.resume().then(()=>{if(sesion&&vistas)pintar()})}catch(e){}};
+document.addEventListener('click',activar,true);
+try{sesion=JSON.parse(localStorage.getItem('veSesion'))}catch(e){}
+const guardar=s=>{sesion=s;try{s?localStorage.setItem('veSesion',JSON.stringify(s)):localStorage.removeItem('veSesion')}catch(e){}};
+const entrarCon=async(tipo,cuerpo)=>{const r=await api('/auth/v1/token?grant_type='+tipo,cuerpo);guardar({a:r.access_token,r:r.refresh_token,hasta:Date.now()+(r.expires_in-60)*1000})};
+const token=async()=>{if(Date.now()>sesion.hasta)await entrarCon('refresh_token',{refresh_token:sesion.r});return sesion.a};
+const hora=t=>new Date(t).toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'});
+const sonar=()=>{try{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=880;g.gain.value=.2;o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.35)}catch(e){}};
+function acceso(msg){
+app.innerHTML=`<div class="v"><h1>Cocina</h1><small>Solo personal del restaurante</small></div><div class="v"><h3>Entrar</h3><form id="f">${msg?`<p class="ve-error">${esc(msg)}</p>`:''}<p><label>Correo<input id="c" type="email" autocomplete="username" required></label></p><p><label>Contraseña<input id="k" type="password" autocomplete="current-password" required></label></p><button>Entrar</button></form></div>`;
+$('#f').onsubmit=async e=>{e.preventDefault();try{audio=audio||new AudioContext()}catch(x){}
+try{await entrarCon('password',{email:$('#c').value.trim(),password:$('#k').value});if(!await api('/rest/v1/rpc/ve_es_admin',{},await token())){guardar(null);acceso('Esta cuenta no tiene permiso para la cocina.');return}vistas=null;cargar()}
+catch(x){guardar(null);acceso('Correo o contraseña incorrectos.')}}}
+async function cargar(){
+if(!sesion)return;
+try{const d=new Date();d.setHours(0,0,0,0);
+ordenes=await api('/rest/v1/ve_ordenes?select=*,ve_tandas(*)&or=(cerrada.is.false,inicio.gte.'+d.toISOString()+')&order=inicio',null,await token());
+ordenes.forEach(o=>o.ve_tandas.sort((a,b)=>a.id-b.id));
+const ids=ordenes.flatMap(o=>o.ve_tandas.map(t=>t.id));if(vistas&&ids.some(i=>!vistas.has(i)))sonar();vistas=new Set(ids);falla='';pintar()}
+catch(e){if(e.estado===400||e.estado===401||e.estado===403){guardar(null);acceso('Vuelva a entrar.')}else{falla='Sin conexión. Los pedidos nuevos no se están viendo.';pintar()}}}
+function reporte(){
+const hoy=new Date().toDateString(),o=ordenes.filter(x=>new Date(x.inicio).toDateString()===hoy),total=l=>suma(l.flatMap(x=>x.ve_tandas.flatMap(t=>t.items))),pl={};
+o.forEach(x=>x.ve_tandas.forEach(t=>t.items.forEach(i=>{const p=pl[i.nombre]||(pl[i.nombre]={n:0,s:0});p.n+=i.n;p.s+=i.n*i.precio})));
+const fila=(a,b)=>`<div class="linea"><span>${a}</span><b>${b}</b></div>`;
+return `<div class="v"><h2>Reporte de hoy</h2>${fila('Órdenes',o.length)}${fila('Cobrado','$'+total(o.filter(x=>x.cerrada)))}${fila('Por cobrar','$'+total(o.filter(x=>!x.cerrada)))}</div>
+<div class="v"><h3>Lo que más se pidió</h3>${Object.entries(pl).sort((a,b)=>b[1].n-a[1].n).map(([n,p])=>fila(p.n+' × '+esc(n),'$'+p.s)).join('')||'Sin pedidos todavía.'}</div>
+<div class="v"><h3>Por mesa</h3>${o.map(x=>fila('Mesa '+x.mesa+', '+hora(x.inicio)+(x.cerrada?'':' (abierta)'),'$'+total([x]))).join('')||'Sin pedidos todavía.'}</div>`}
+function pintar(){
+const act=ordenes.filter(o=>!o.cerrada);
+app.innerHTML=`<div class="v"><h1>Cocina</h1><small>Cada mesa es una sola orden. Lo que se agrega después sale marcado.</small><div class="cats" style="padding:12px 0 0"><button data-pest="0" aria-pressed="${!pest}">Órdenes</button><button data-pest="1" aria-pressed="${!!pest}">Reporte de hoy</button><button data-salir="1">Salir</button>${audio&&audio.state==='running'?'':'<button data-sonido="1">Activar sonido</button>'}</div></div>
+${nuevo?`<div class="v ve-error" role="alert">${nuevo}</div>`:''}
+${falla?`<div class="v ve-error">${falla}</div>`:''}
+${pest?reporte():act.length?act.map(o=>`<section class="v"><div class="cab"><h2>Mesa ${o.mesa}</h2><small>Inició ${hora(o.inicio)}</small></div>
+${o.ve_tandas.map((t,i)=>`<div class="${i&&!t.lista?'nueva':'tanda'}"><b>${i&&!t.lista?'Agregado: ':''}${esc(t.quien)}</b> <small>${hora(t.hora)}</small>${t.items.map(renglon).join('')}<button data-lista="${t.id}" ${t.lista?'disabled':''}>${t.lista?'Preparado':'Marcar preparado'}</button></div>`).join('')}
+<div class="linea"><b>Total de la mesa</b><b>$${suma(o.ve_tandas.flatMap(t=>t.items))}</b></div><button data-cerrar="${o.id}">Cobrar y cerrar mesa</button></section>`).join(''):'<div class="v">Todavía no hay pedidos.</div>'}`}
+app.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
+try{if(!x.sonido)nuevo='';
+if(x.pest!==undefined){pest=+x.pest;pintar()}
+else if(x.sonido){activar();setTimeout(sonar,200)}
+else if(x.salir){guardar(null);acceso()}
+else if(x.lista){await api('/rest/v1/ve_tandas?id=eq.'+x.lista,{lista:true},await token(),'PATCH');cargar()}
+else if(x.cerrar&&confirm('¿Ya se cobró? La mesa se cierra.')){const hay=await api('/rest/v1/ve_tandas?select=id&orden_id=eq.'+x.cerrar,null,await token()),vi=(ordenes.find(o=>o.id==x.cerrar)||{ve_tandas:[]}).ve_tandas.length;
+if(hay.length!==vi){nuevo='Llegó algo nuevo en esa mesa. Revise el total y vuelva a cerrarla.';cargar();return}
+await api('/rest/v1/ve_ordenes?id=eq.'+x.cerrar,{cerrada:true},await token(),'PATCH');cargar()}}
+catch(z){falla='No se guardó. Intente otra vez.';pintar()}};
+setInterval(cargar,4000);
+if(sesion)cargar();else acceso();
+}else{
 const leerMesa=t=>{const m=/[?&]mesa=(\d{1,2})(?!\d)/.exec(t);return m&&+m[1]>=1&&+m[1]<=12?+m[1]:0};
 let mesa=leerMesa(location.search),dentro=false,camara=null,menu=[],cat='',carro={},notas={},nombre='',aviso='',error='',orden=null,enviando=false;
 const apagar=()=>{if(camara){camara.getTracks().forEach(t=>t.stop());camara=null}};
@@ -117,5 +167,6 @@ app.onclick=e=>{const b=e.target.closest('button');if(!b||!dentro)return;const x
 if(x.cat!==undefined)cat=x.cat;else if(x.p)carro[x.p]=Math.min(20,(carro[x.p]||0)+1);else if(x.m)carro[x.m]=Math.max(0,(carro[x.m]||0)-1);else return;aviso='';error='';pintar()};
 setInterval(()=>{if(dentro&&!document.hidden)estado()},8000);
 bienvenida();
+}
 })();
 </script></body></html>
