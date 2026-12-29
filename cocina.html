@@ -72,7 +72,7 @@ const token=async()=>{if(Date.now()>sesion.hasta)await entrarCon('refresh_token'
 const hora=t=>new Date(t).toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'});
 const sonar=()=>{try{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=880;g.gain.value=.2;o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.35)}catch(e){}};
 function acceso(msg){
-app.innerHTML=`<form class="v" id="f" style="margin-top:30px"><h2>Cocina</h2>${msg?`<p class="ve-error">${esc(msg)}</p>`:''}<p><label>Correo<input id="c" type="email" autocomplete="username" required></label></p><p><label>Contraseña<input id="k" type="password" autocomplete="current-password" required></label></p><button>Entrar</button></form>`;
+app.innerHTML=`<div class="v"><h1>Cocina</h1><small>Solo personal del restaurante</small></div><div class="v"><h3>Entrar</h3><form id="f">${msg?`<p class="ve-error">${esc(msg)}</p>`:''}<p><label>Correo<input id="c" type="email" autocomplete="username" required></label></p><p><label>Contraseña<input id="k" type="password" autocomplete="current-password" required></label></p><button>Entrar</button></form></div>`;
 $('#f').onsubmit=async e=>{e.preventDefault();try{audio=audio||new AudioContext()}catch(x){}
 try{await entrarCon('password',{email:$('#c').value.trim(),password:$('#k').value});if(!await api('/rest/v1/rpc/ve_es_admin',{},await token())){guardar(null);acceso('Esta cuenta no tiene permiso para la cocina.');return}vistas=null;cargar()}
 catch(x){guardar(null);acceso('Correo o contraseña incorrectos.')}}}
