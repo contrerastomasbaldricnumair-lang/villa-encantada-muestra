@@ -43,11 +43,35 @@ iframe{border:0;width:100%;height:380px}
 footer{background:var(--madera);color:#f3e6d8;padding:30px 0;font-size:15px}footer a{color:var(--amarillo)}
 .wa{position:fixed;right:14px;bottom:14px;z-index:9;box-shadow:0 3px 10px rgba(0,0,0,.35)}
 @media(max-width:760px){.dos{grid-template-columns:1fr}.alto{height:420px}.fila{grid-template-columns:1fr 1fr;height:460px}.fila img:first-child{grid-column:span 2}.fila{grid-template-rows:2fr 1fr}.par{height:300px}nav{width:100%;margin-top:6px}section{padding:52px 0}}
-</style></head><body>
+header{overflow:hidden}.barra{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(31,58,40,.96);color:#fff;display:flex;gap:18px;align-items:center;justify-content:space-between;padding:10px 18px;transform:translateY(-110%);visibility:hidden;transition:transform .35s,visibility .35s}
+.barra.on{transform:none;visibility:visible}.barra b{font:22px "Bree Serif",serif;font-weight:400}.barra a{color:#fff;text-decoration:none}.barra span{display:flex;gap:20px;align-items:center}.barra .btn{color:var(--tinta);padding:7px 16px}
+.avance{position:absolute;left:0;bottom:0;height:3px;background:var(--amarillo);width:0}
+header>img{transition:opacity 1.4s,transform 7s linear}header>img.extra{opacity:0}header>img.ver{opacity:1;transform:scale(1.07)}header>img.fuera{opacity:0}
+.puntos{position:absolute;z-index:2;right:18px;top:18px;display:flex;gap:8px}.puntos button{width:13px;height:13px;border-radius:50%;border:2px solid #fff;background:none;padding:0;cursor:pointer}.puntos button.ver{background:#fff}
+.estado{display:inline-block;background:rgba(0,0,0,.55);padding:4px 12px;border-radius:20px;font-size:15px;margin-bottom:12px}.estado:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#e8746a;margin-right:8px}.estado.si:before{background:#7ddc7a}
+header nav{animation:planta .9s cubic-bezier(.2,1.4,.4,1) both}@keyframes planta{from{opacity:0;transform:translateY(40px)}}
+nav a{transition:translate .25s,scale .25s}nav a:hover,nav a:focus-visible{translate:8px 0;scale:1.08}
+.btn{transition:transform .2s,box-shadow .2s;border:0;cursor:pointer;font:700 18px Karla,sans-serif}.btn:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.25)}
+section img{cursor:zoom-in;transition:transform .5s}section img:hover{transform:scale(1.02)}
+.entra{opacity:0;translate:0 28px}.entra.ya{opacity:1;translate:0 0;transition:opacity .8s,translate .8s,transform .5s}
+.reserva{background:#e4e6d8}.caja{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:start}
+.tipos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.tipos button{font:700 16px Karla,sans-serif;padding:10px 16px;border:2px solid var(--hoja);background:none;color:var(--hoja);border-radius:4px;cursor:pointer;transition:.2s}.tipos button[aria-pressed=true]{background:var(--hoja);color:#fff}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:14px}.campos label{font-weight:700;font-size:15px}.campos .todo{grid-column:span 2}
+.campos input{display:block;width:100%;margin-top:4px;padding:11px;font:17px Karla,sans-serif;border:1px solid #9aa08e;border-radius:4px;background:#fff;color:var(--tinta)}
+.cuantos{display:flex;gap:6px;margin-top:4px}.cuantos button{width:46px;font-size:22px;border:1px solid #9aa08e;background:#fff;border-radius:4px;cursor:pointer}.cuantos input{margin:0;text-align:center}
+.globo{background:#d9fdd3;border-radius:10px 10px 2px 10px;padding:16px 18px;white-space:pre-line;box-shadow:0 2px 8px rgba(0,0,0,.12);margin-bottom:16px}
+details{border-bottom:1px solid #b9bda9;padding:14px 0}summary{font:21px "Bree Serif",serif;cursor:pointer;color:var(--hoja)}details p{margin:10px 0 0}
+.visor{position:fixed;inset:0;z-index:30;background:rgba(10,14,11,.94);display:none;align-items:center;justify-content:center;flex-direction:column;color:#fff;padding:60px 12px}
+.visor.on{display:flex;animation:abre .3s}@keyframes abre{from{opacity:0}}
+.visor img{width:auto;height:auto;max-width:100%;max-height:75vh;object-fit:contain;background:none}.visor button{position:absolute;background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:50%;width:48px;height:48px;font-size:26px;cursor:pointer}
+.visor .x{top:14px;right:14px}.visor .ant{left:12px;bottom:18px}.visor .sig{right:12px;bottom:18px}
+@media(max-width:760px){.caja{grid-template-columns:1fr}.barra span a:not(.btn){display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body><div class="barra"><b>Villa Encantada</b><span><a href="#cabanas">Cabañas</a><a href="#comida">Restaurante</a><a href="#eventos">Eventos</a><a class="btn" href="#reservar">Reservar</a></span><i class="avance"></i></div>
 <header><img class="" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4-I69CppzHKUn4Gknabj9WcuiDP6m_khmFVEojucPLr8FCHWbUSvMAnDFQgSbLCrJEkkA_XkeBrUgNMsbDLFmlMIdOyNMb_cShtJz1CtGmDQ-Y9YRRB8h2YbdD0fKaQXqKSAl9=w1600" alt="Cabañas de madera entre los árboles" referrerpolicy="no-referrer">
-<div class="w"><div><h1>Villa Encantada</h1>
+<div class="w"><div><span class="estado">Todos los días de 9 a 8</span><h1>Villa Encantada</h1>
 <p>Cabañas entre los árboles, restaurante y eventos en Santa Cruz Hidalgo, Misantla. A la orilla del río.</p>
-<a class="btn" href="https://wa.me/523334810710?text=Hola%2C%20quiero%20informes%20para%20una%20fecha">Preguntar por fechas</a></div>
+<a class="btn" href="#reservar">Preguntar por fechas</a></div>
 <nav><a href="#cabanas">Cabañas</a><a href="#comida">Restaurante</a><a href="#cenas">Cenas</a><a href="#eventos">Eventos</a><a href="#llegar">Cómo llegar</a></nav></div></header>
 
 <section id="cabanas"><div class="w"><div class="dos">
@@ -83,6 +107,19 @@ footer{background:var(--madera);color:#f3e6d8;padding:30px 0;font-size:15px}foot
 <a href="https://www.google.com/maps/search/?api=1&amp;query=Villa+Encantada+Misantla">Leer las opiniones en Google</a></div>
 <div class="neon"><img class="" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4TrMOtLChNwi3laW7dkwy_kaTjcJBKLCjWsCoepcy4atGGzDO9NAiEqiQVM_hPRBaPVblMizxI2xix3PJI72tSD9FHVKYHpOCBTjBooCyp6C6Ds3z8gMnAmHVqcZDNHxVdRd_S=w800" alt="Letrero luminoso Villa Encantada, cabañas de Santa Cruz" referrerpolicy="no-referrer" loading="lazy"></div></div></section>
 
+<section id="reservar" class="reserva"><div class="w"><h2>Pregunte por su fecha</h2><p>Llene lo que sepa y se arma el mensaje. Usted lo revisa antes de enviarlo por WhatsApp.</p>
+<div class="caja"><div><div class="tipos" role="group" aria-label="Qué busca"><button type="button" aria-pressed="true">Cabaña</button><button type="button" aria-pressed="false">Cena para dos</button><button type="button" aria-pressed="false">Evento</button><button type="button" aria-pressed="false">Ir a comer</button></div>
+<div class="campos"><label>Fecha<input type="date" id="f"></label><label>Personas<span class="cuantos"><button type="button" data-n="-1" aria-label="Una persona menos">−</button><input id="p" inputmode="numeric" value="2" aria-label="Personas"><button type="button" data-n="1" aria-label="Una persona más">+</button></span></label>
+<label class="todo">Su nombre<input id="n" autocomplete="name"></label><label class="todo">Algo más que debamos saber<input id="m" placeholder="Llevamos mascota, es aniversario..."></label></div></div>
+<div><div class="globo" id="globo" aria-live="polite"></div><a class="btn" id="enviar" target="_blank" rel="noopener">Enviar por WhatsApp</a></div></div></div></section>
+
+<section id="dudas"><div class="w"><h2>Antes de venir</h2>
+<details><summary>¿A qué hora abren?</summary><p>Todos los días de 9:00 de la mañana a 8:00 de la noche.</p></details>
+<details><summary>¿Puedo llevar a mi mascota?</summary><p>Sí se aceptan mascotas. Avise al apartar.</p></details>
+<details><summary>¿Se puede ir solo a comer?</summary><p>Sí, no hace falta hospedarse.</p></details>
+<details><summary>¿Cuánto cuesta una cabaña?</summary><p>Depende de la cabaña, la fecha y cuántos son. Pregunte por WhatsApp.</p></details>
+<details><summary>¿Con cuánto tiempo aparto?</summary><p>De preferencia con anticipación, sobre todo en fines de semana y fechas especiales.</p></details></div></section>
+
 <section id="llegar"><div class="w dos"><div><h2>Cómo llegar</h2>
 <p>Santa Cruz Hidalgo, Misantla, Veracruz. Está a pie de la carretera Misantla a Martínez de la Torre.</p>
 <p>WhatsApp: <a href="https://wa.me/523334810710?text=Hola%2C%20quiero%20informes%20para%20una%20fecha">333 481 0710</a><br>Llamadas: <a href="tel:+522356883741">235 688 3741</a></p>
@@ -92,4 +129,37 @@ footer{background:var(--madera);color:#f3e6d8;padding:30px 0;font-size:15px}foot
 
 <footer><div class="w">Muestra de diseño hecha por Baldric para Villa Encantada. Todavía no es la página oficial. Las fotos son las que el lugar publicó en Google Maps; los datos y precios se confirman antes de publicarla.</div></footer>
 <a class="btn wa" href="https://wa.me/523334810710?text=Hola%2C%20quiero%20informes%20para%20una%20fecha">WhatsApp</a>
-</body></html>
+<div class="visor" role="dialog" aria-modal="true" aria-label="Fotos"><button class="x" aria-label="Cerrar">×</button><img alt=""><p></p><button class="ant" aria-label="Anterior">‹</button><button class="sig" aria-label="Siguiente">›</button></div>
+<script>(function(){
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const barra=$('.barra'),hero=$('header');
+const mover=()=>{barra.classList.toggle('on',scrollY>hero.offsetHeight*.7);$('.avance').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%'};
+addEventListener('scroll',mover,{passive:true});mover();
+const hora=+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hourCycle:'h23',timeZone:'America/Mexico_City'}).format(new Date());
+const est=$('.estado'),abierto=hora>=9&&hora<20;est.classList.toggle('si',abierto);est.textContent=abierto?'Abierto ahora, hasta las 8:00 p.m.':'Cerrado ahora, abre a las 9:00 a.m.';
+const fotos=[hero.querySelector('img')];
+['Terraza del restaurante con focos colgados','Jardín amplio con un árbol grande','Mesa para dos en el jardín con luces'].forEach(a=>{const o=$('section img[alt="'+a+'"]');if(!o)return;const c=o.cloneNode();c.src=c.src.replace(/=w\d+$/,'=w1600');c.className='extra';c.alt='';fotos[fotos.length-1].after(c);fotos.push(c)});
+let actual=0,reloj;const puntos=document.createElement('div');puntos.className='puntos';
+const poner=i=>{actual=(i+fotos.length)%fotos.length;fotos.forEach((f,j)=>{f.classList.toggle('ver',j===actual);f.classList.toggle('fuera',j!==actual)});[...puntos.children].forEach((b,j)=>b.classList.toggle('ver',j===actual))};
+const andar=()=>{clearInterval(reloj);if(!quieto)reloj=setInterval(()=>poner(actual+1),6000)};
+fotos.forEach((f,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Foto '+(i+1));b.onclick=()=>{poner(i);andar()};puntos.append(b)});
+hero.append(puntos);poner(0);andar();
+if('IntersectionObserver' in window&&!quieto){const ojo=new IntersectionObserver(v=>v.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ya');ojo.unobserve(e.target)}}),{threshold:.12});$$('section h2, section .fila>img, section .par>img, section .alto, section .neon, details').forEach((e,i)=>{if(e.getBoundingClientRect().top<innerHeight)return;e.classList.add('entra');e.style.transitionDelay=(i%3)*.12+'s';ojo.observe(e)})}
+const fig=$$('section img'),visor=$('.visor'),grande=visor.querySelector('img');let k=0,antes;
+const ver=i=>{k=(i+fig.length)%fig.length;grande.src=fig[k].src.replace(/=w\d+$/,'=w1600');grande.alt=fig[k].alt;visor.querySelector('p').textContent=fig[k].alt+'  ('+(k+1)+' de '+fig.length+')'};
+const abrir=i=>{antes=document.activeElement;ver(i);visor.classList.add('on');document.body.style.overflow='hidden';visor.querySelector('.x').focus()};
+const cerrar=()=>{visor.classList.remove('on');document.body.style.overflow='';if(antes)antes.focus()};
+fig.forEach((f,i)=>{f.tabIndex=0;f.onclick=()=>abrir(i);f.onkeydown=e=>{if(e.key==='Enter')abrir(i)}});
+visor.querySelector('.x').onclick=cerrar;visor.querySelector('.ant').onclick=()=>ver(k-1);visor.querySelector('.sig').onclick=()=>ver(k+1);
+visor.onclick=e=>{if(e.target===visor)cerrar()};
+addEventListener('keydown',e=>{if(!visor.classList.contains('on'))return;if(e.key==='Escape')cerrar();if(e.key==='ArrowLeft')ver(k-1);if(e.key==='ArrowRight')ver(k+1)});
+let x0=null;visor.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});visor.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)ver(k+(d<0?1:-1))},{passive:true});
+let tipo='Cabaña';const f=$('#f'),p=$('#p'),n=$('#n'),m=$('#m');
+const hoy=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City'}).format(new Date());f.min=hoy;
+const frase={'Cabaña':'informes de una cabaña','Cena para dos':'apartar una cena para dos','Evento':'informes para un evento','Ir a comer':'avisar que queremos ir a comer'};
+const armar=()=>{const dia=f.value?new Date(f.value+'T12:00').toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';let t='Hola, quiero '+frase[tipo]+'.';if(n.value.trim())t+='\nSoy '+n.value.trim()+'.';if(dia)t+='\nFecha: '+dia;t+='\nPersonas: '+(tipo==='Cena para dos'?2:(p.value||'por confirmar'));if(m.value.trim())t+='\n'+m.value.trim();$('#globo').textContent=t;$('#enviar').href='https://wa.me/523334810710?text='+encodeURIComponent(t)};
+$$('.tipos button').forEach(b=>b.onclick=()=>{tipo=b.textContent;$$('.tipos button').forEach(o=>o.setAttribute('aria-pressed',o===b));if(tipo==='Cena para dos')p.value=2;armar()});
+$$('[data-n]').forEach(b=>b.onclick=()=>{p.value=Math.max(1,Math.min(200,(parseInt(p.value)||1)+ +b.dataset.n));armar()});
+[f,p,n,m].forEach(e=>e.oninput=armar);armar();
+})()</script></body></html>
