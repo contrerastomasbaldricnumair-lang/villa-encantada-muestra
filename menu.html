@@ -1,5 +1,5 @@
 <!doctype html><html lang="es"><head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Menú por mesa, Villa Encantada (demo)</title>
+<title>Menú por mesa, Villa Encantada</title>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Karla:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -52,93 +52,70 @@ body{background:repeating-linear-gradient(0deg,transparent 0 92px,#1c0e06 92px 9
 .marco b{position:absolute;left:14px;right:14px;height:3px;background:#f2b21b;box-shadow:0 0 12px #f2b21b;z-index:2;animation:barre 2.4s ease-in-out infinite alternate}@keyframes barre{from{top:22px}to{top:198px}}
 .bienvenida button{font-size:18px;padding:14px 22px;width:100%;max-width:330px;background:#f2b21b;color:#2b1a0c;box-shadow:0 5px 0 #8d6414}.bienvenida button.otro{background:#ecd9b0}
 @media(prefers-reduced-motion:reduce){.marco b{animation:none;top:110px}}
+.ve-error{background:#ffe0e0;border-left:8px solid #a4332a;border-radius:6px;padding:12px}
 </style></head><body>
-<div class="demo">Demo:
-<button id="vc" aria-pressed="true">Lo que ve el cliente</button><button id="vk" aria-pressed="false">Lo que ve la cocina</button>
-<span>QR de la mesa <select id="qr"></select></span><button id="borrar">Borrar pruebas</button></div>
 <main class="w" id="app"></main>
 <script>
-const MENU=[['Desayunos',[['d1','Huevos al gusto','Con frijoles y tortillas',80],['d2','Chilaquiles','Verdes o rojos, con pollo o huevo',95]]],
-['Comida',[['c1','Hamburguesa','Con papas',110],['c2','Enchiladas','Orden de cinco',100],['c3','Carne asada','Con guarnición',160]]],
-['Bebidas',[['b1','Café de olla','Taza',30],['b2','Agua de sabor','Jarra',70],['b3','Coctel de la casa','Vaso',90]]]];
-const TODOS=MENU.flatMap(c=>c[1]),VENTANA=15*60000;
-let memoria={ordenes:[],fotos:{}};
-const leer=()=>{try{return JSON.parse(localStorage.getItem('menuVE'))||memoria}catch(e){return memoria}};
-const guardar=d=>{memoria=d;try{localStorage.setItem('menuVE',JSON.stringify(d));return true}catch(e){return false}};
-let mesa=+new URLSearchParams(location.search).get('mesa')||4,vista='cliente',cat=0,pest=0,carro={},notas={},nombre='',enviado='';
+(()=>{
+const U="https://afkgoaubflodfwvypdfw.supabase.co",K="sb_publishable_CgDDf7xgtKkdYi2E_AyYHg_EimwmSz4";
 const $=q=>document.querySelector(q),app=$('#app');
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const abierta=(d,m)=>d.ordenes.find(o=>o.mesa===m&&!o.cerrada&&Date.now()-o.inicio<VENTANA);
-const falta=o=>{const s=Math.max(0,Math.ceil((o.inicio+VENTANA-Date.now())/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-const hora=t=>new Date(t).toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'});
-const items=()=>TODOS.filter(p=>carro[p[0]]).map(p=>({nombre:p[1],precio:p[3],n:carro[p[0]],nota:(notas[p[0]]||'').trim()}));
 const suma=l=>l.reduce((a,i)=>a+i.n*i.precio,0);
 const renglon=i=>`<div class="linea"><span>${i.n} × ${esc(i.nombre)}${i.nota?`<br><small>${esc(i.nota)}</small>`:''}</span><span>$${i.n*i.precio}</span></div>`;
-function cliente(){
-const d=leer(),o=abierta(d,mesa),l=items();
-app.innerHTML=`<div class="v cab"><div><h1>Villa Encantada</h1><small>Pida desde su mesa</small></div><div class="mesa">Mesa<b>${mesa}</b></div></div>
-${enviado?`<div class="v aviso" role="status">${enviado}</div>`:''}
-${o?`<div class="v aviso"><h3>Su mesa ya tiene una orden abierta</h3><p>Lo que pida se suma a la misma. Quedan <b id="reloj">${falta(o)}</b> minutos.</p>${o.tandas.map(t=>`<div class="tanda"><b>${esc(t.quien)}</b>${t.items.map(renglon).join('')}</div>`).join('')}</div>`:''}
-<div class="v"><label for="nom">¿Quién pide?</label><input id="nom" maxlength="30" placeholder="Su nombre" value="${esc(nombre)}"></div>
-<div class="cats">${MENU.map((c,i)=>`<button data-cat="${i}" aria-pressed="${i===cat}">${c[0]}</button>`).join('')}</div>
-${MENU[cat][1].map(([id,n,desc,pr])=>`<article class="v plato"><div class="foto" ${d.fotos[id]?`style="background-image:url(${d.fotos[id]})"`:''}>${d.fotos[id]?'':'Foto del platillo'}</div>
-<div><h3>${n}</h3><small>${desc}</small><div class="precio">$${pr}</div><div class="cant"><button data-m="${id}" aria-label="Quitar ${n}">−</button><b>${carro[id]||0}</b><button data-p="${id}" aria-label="Agregar ${n}">+</button></div></div>
-${carro[id]?`<input data-nota="${id}" maxlength="80" placeholder="Comentario: sin cebolla, bien cocida..." value="${esc(notas[id]||'')}">`:''}</article>`).join('')}
-<small>Platillos y precios de ejemplo, falta el menú real.</small>
-<div class="pie"><button class="si" id="pedir" ${l.length&&nombre.trim()?'':'disabled'}>${!l.length?'Elija algo del menú':!nombre.trim()?'Escriba su nombre':(o?'Sumar a la orden':'Enviar a cocina')+' · $'+suma(l)}</button></div>`;
-$('#nom').oninput=e=>{nombre=e.target.value;const b=$('#pedir'),x=items();b.disabled=!(x.length&&nombre.trim());b.textContent=!x.length?'Elija algo del menú':!nombre.trim()?'Escriba su nombre':(abierta(leer(),mesa)?'Sumar a la orden':'Enviar a cocina')+' · $'+suma(x)};
-app.querySelectorAll('[data-nota]').forEach(i=>i.oninput=()=>notas[i.dataset.nota]=i.value);
-$('#pedir').onclick=()=>{const d=leer();let o=abierta(d,mesa);const sumada=!!o;
-if(!o){o={id:Date.now(),mesa,inicio:Date.now(),cerrada:false,tandas:[]};d.ordenes.push(o)}
-o.tandas.push({quien:nombre.trim(),hora:Date.now(),items:items(),lista:false});guardar(d);
-enviado=sumada?'Listo, se sumó a la orden de la mesa.':'Listo, su pedido ya llegó a cocina.';carro={};notas={};nombre='';pintar();scrollTo(0,0)}}
-function reporte(){
-const d=leer(),hoy=new Date().toDateString(),o=d.ordenes.filter(x=>new Date(x.inicio).toDateString()===hoy),total=l=>suma(l.flatMap(x=>x.tandas.flatMap(t=>t.items))),pl={};
-o.forEach(x=>x.tandas.forEach(t=>t.items.forEach(i=>{const p=pl[i.nombre]||(pl[i.nombre]={n:0,s:0});p.n+=i.n;p.s+=i.n*i.precio})));
-const fila=(a,b)=>`<div class="linea"><span>${a}</span><b>${b}</b></div>`;
-return `<div class="v"><h2>Reporte de hoy</h2><small>${new Date().toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})}</small>${fila('Órdenes',o.length)}${fila('Cobrado','$'+total(o.filter(x=>x.cerrada)))}${fila('Por cobrar','$'+total(o.filter(x=>!x.cerrada)))}</div>
-<div class="v"><h3>Lo que más se pidió</h3>${Object.entries(pl).sort((a,b)=>b[1].n-a[1].n).map(([n,p])=>fila(p.n+' × '+esc(n),'$'+p.s)).join('')||'Sin pedidos todavía.'}</div>
-<div class="v"><h3>Por mesa</h3>${o.map(x=>fila('Mesa '+x.mesa+', '+hora(x.inicio)+(x.cerrada?'':' (abierta)'),'$'+total([x]))).join('')||'Sin pedidos todavía.'}</div>`}
-function cocina(){
-const d=leer(),act=d.ordenes.filter(o=>!o.cerrada).sort((a,b)=>a.inicio-b.inicio);
-app.innerHTML=`<div class="v"><h1>Cocina</h1><small>Cada mesa es una sola orden. Lo que se agrega después sale marcado.</small><div class="cats" style="padding:12px 0 0"><button data-pest="0" aria-pressed="${!pest}">Órdenes</button><button data-pest="1" aria-pressed="${!!pest}">Reporte de hoy</button></div></div>
-${pest?reporte():act.length?act.map(o=>`<section class="v"><div class="cab"><h2>Mesa ${o.mesa}</h2><small>Inició ${hora(o.inicio)}<br>${Date.now()-o.inicio<VENTANA?'Puede crecer '+falta(o):'Ya no se le suma'}</small></div>
-${o.tandas.map((t,i)=>`<div class="${i&&!t.lista?'nueva':'tanda'}"><b>${i&&!t.lista?'Agregado: ':''}${esc(t.quien)}</b> <small>${hora(t.hora)}</small>${t.items.map(renglon).join('')}<button data-lista="${o.id}:${i}" ${t.lista?'disabled':''}>${t.lista?'Preparado':'Marcar preparado'}</button></div>`).join('')}
-<div class="linea"><b>Total de la mesa</b><b>$${suma(o.tandas.flatMap(t=>t.items))}</b></div><button class="si" data-cerrar="${o.id}">Cobrar y cerrar mesa</button></section>`).join(''):'<div class="v">Todavía no hay pedidos.</div>'}`;}
-let dentro=false,camara=null;const porQR=new URLSearchParams(location.search).has('mesa');
+const api=async(ruta,cuerpo,token,metodo)=>{const r=await fetch(U+ruta,{method:metodo||(cuerpo?'POST':'GET'),headers:{apikey:K,Authorization:'Bearer '+(token||K),'Content-Type':'application/json'},body:cuerpo?JSON.stringify(cuerpo):undefined});const t=await r.text(),j=t?JSON.parse(t):null;if(!r.ok){const e=new Error((j&&(j.message||j.msg||j.error_description))||'Error');e.estado=r.status;throw e}return j};
+
+const leerMesa=t=>{const m=/[?&]mesa=(\d{1,2})(?!\d)/.exec(t);return m&&+m[1]>=1&&+m[1]<=12?+m[1]:0};
+let mesa=leerMesa(location.search),dentro=false,camara=null,menu=[],cat='',carro={},notas={},nombre='',aviso='',error='',orden=null,enviando=false;
 const apagar=()=>{if(camara){camara.getTracks().forEach(t=>t.stop());camara=null}};
-const entrar=n=>{apagar();mesa=n;dentro=true;const q=$('#qr');q.value=n;pintar();scrollTo(0,0)};
+const items=()=>menu.filter(p=>carro[p.id]).map(p=>({id:p.id,nombre:p.nombre,precio:p.precio,n:carro[p.id],nota:(notas[p.id]||'').trim()}));
 function bienvenida(){
 app.innerHTML=`<div class="bienvenida"><div class="letrero"><p>Bienvenidos a</p><h1>Villa Encantada</h1><p>Cabañas de Santa Cruz</p></div>
-<p>Para pedir, escanee el código QR que está en su mesa.</p>
-<div class="marco"><i></i><i></i><i></i><i></i><b></b><span id="texto">Aquí se verá la cámara</span></div>
-<button id="camara">Escanear el QR</button><button class="otro" id="simular">Demo: entrar como mesa ${mesa}</button></div>`;
-$('#simular').onclick=()=>entrar(mesa);if(porQR){$('#simular').textContent='Ver el menú, mesa '+mesa;$('#simular').className='';$('#camara').remove();$('.marco').remove();app.querySelector('.bienvenida>p').textContent='Está en la mesa '+mesa+'.'}
-$('#camara').onclick=escanear}
+${mesa?`<p>Está en la mesa ${mesa}.</p><button id="ver">Ver el menú</button>`:`<p>Para pedir, escanee el código QR que está en su mesa.</p><div class="marco"><i></i><i></i><i></i><i></i><b></b><span id="texto">Aquí se verá la cámara</span></div><button id="camara">Escanear el QR</button>`}</div>`;
+if(mesa)$('#ver').onclick=abrir;else $('#camara').onclick=escanear}
 async function escanear(){
 const t=$('#texto');
 try{
 if(!window.jsQR)await new Promise((ok,no)=>{const x=document.createElement('script');x.src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';x.onload=ok;x.onerror=no;document.head.append(x)});
 const c=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
-if(!t.isConnected){c.getTracks().forEach(x=>x.stop());return}
 apagar();camara=c;const v=document.createElement('video');v.muted=true;v.playsInline=true;v.srcObject=c;t.parentNode.prepend(v);await v.play();t.textContent='';
-const lienzo=document.createElement('canvas'),g=lienzo.getContext('2d',{willReadFrequently:true});
-const mirar=()=>{if(camara!==c||!v.isConnected){c.getTracks().forEach(x=>x.stop());return}
-if(v.videoWidth){lienzo.width=v.videoWidth;lienzo.height=v.videoHeight;g.drawImage(v,0,0);const r=jsQR(g.getImageData(0,0,lienzo.width,lienzo.height).data,lienzo.width,lienzo.height);const m=r&&/[?&]mesa=(\d{1,2})(?!\d)/.exec(r.data);if(m&&+m[1]>=1&&+m[1]<=12){entrar(+m[1]);return}}
-setTimeout(mirar,250)};mirar();
+const l=document.createElement('canvas'),g=l.getContext('2d',{willReadFrequently:true});
+const mirar=()=>{if(camara!==c)return;if(v.videoWidth){l.width=v.videoWidth;l.height=v.videoHeight;g.drawImage(v,0,0);const r=jsQR(g.getImageData(0,0,l.width,l.height).data,l.width,l.height),n=r?leerMesa(r.data):0;if(n){apagar();mesa=n;history.replaceState(null,'','?mesa='+n);abrir();return}}setTimeout(mirar,250)};mirar();
 }catch(e){t.textContent='No se pudo abrir la cámara. Escanee el QR con la cámara de su celular.'}}
-const pintar=()=>{if(vista!=='cliente'){apagar();cocina()}else if(dentro)cliente();else if(!camara)bienvenida()};
-app.onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
-if(x.cat!==undefined)cat=+x.cat;else if(x.pest!==undefined)pest=+x.pest;else if(x.p)carro[x.p]=Math.min(20,(carro[x.p]||0)+1);else if(x.m)carro[x.m]=Math.max(0,(carro[x.m]||0)-1);
-else if(x.lista){const [id,i]=x.lista.split(':'),d=leer();d.ordenes.find(o=>o.id===+id).tandas[+i].lista=true;guardar(d)}
-else if(x.cerrar){const d=leer();d.ordenes.find(o=>o.id===+x.cerrar).cerrada=true;guardar(d)}else return;
-enviado='';pintar()};
-const qr=$('#qr');for(let i=1;i<=12;i++)qr.add(new Option(i,i));qr.value=mesa;
-qr.onchange=()=>{mesa=+qr.value;dentro=false;apagar();carro={};notas={};nombre='';enviado='';pintar()};
-const ver=v=>{vista=v;enviado='';$('#vc').setAttribute('aria-pressed',v==='cliente');$('#vk').setAttribute('aria-pressed',v==='cocina');pintar()};
-$('#vc').onclick=()=>ver('cliente');$('#vk').onclick=()=>ver('cocina');
-$('#borrar').onclick=()=>{const d=leer();d.ordenes=[];guardar(d);enviado='';pintar()};
-addEventListener('storage',()=>{if(!document.activeElement.matches('input'))pintar()});
-setInterval(()=>{if(vista==='cliente'){const r=$('#reloj'),o=abierta(leer(),mesa);if(r&&o)r.textContent=falta(o);else if(r&&!o&&!document.activeElement.matches('input'))pintar()}else if(!document.activeElement.matches('input'))cocina()},1000);
-pintar();
+async function abrir(){
+try{menu=await api('/rest/v1/ve_menu?select=*&order=orden');cat=menu.length?menu[0].categoria:'';dentro=true;pintar();scrollTo(0,0);estado()}
+catch(e){app.querySelector('.bienvenida p:last-of-type').textContent='No hay conexión. Intente otra vez o llame al mesero.'}}
+async function estado(){
+try{orden=await api('/rest/v1/rpc/ve_estado',{p_mesa:mesa});abierta()}catch(e){}}
+function abierta(){
+const c=$('#abierta');if(!c)return;
+c.innerHTML=orden?`<div class="v aviso"><h3>Su mesa ya tiene una orden abierta</h3><p>Lo que pida se suma a la misma. Quedan ${Math.max(1,Math.ceil(orden.restan/60))} minutos.</p>${orden.tandas.map(t=>`<div class="tanda"><b>${esc(t.quien)}</b>${t.items.map(renglon).join('')}</div>`).join('')}</div>`:'';boton()}
+function boton(){
+const b=$('#pedir');if(!b)return;const l=items();b.disabled=enviando||!(l.length&&nombre.trim());
+b.textContent=enviando?'Enviando...':!l.length?'Elija algo del menú':!nombre.trim()?'Escriba su nombre':(orden?'Sumar a la orden':'Enviar a cocina')+' · $'+suma(l)}
+function pintar(){
+const cats=[...new Set(menu.map(p=>p.categoria))];
+app.innerHTML=`<div class="v cab"><div><h1>Villa Encantada</h1><small>Pida desde su mesa</small></div><div class="mesa">Mesa<b>${mesa}</b></div></div>
+${aviso?`<div class="v aviso" role="status">${aviso}</div>`:''}${error?`<div class="v ve-error" role="alert">${esc(error)}</div>`:''}
+<div id="abierta"></div>
+<div class="v"><label for="nom">¿Quién pide?</label><input id="nom" maxlength="30" placeholder="Su nombre" value="${esc(nombre)}"></div>
+<div class="cats">${cats.map(c=>`<button data-cat="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('')}</div>
+${menu.filter(p=>p.categoria===cat).map(p=>`<article class="v plato"><div class="foto"${/^https:\/\/[^"'()\s]+$/.test(p.foto||'')?` style="background-image:url(${p.foto})"`:''}>${p.foto?'':'Foto'}</div>
+<div><h3>${esc(p.nombre)}</h3><small>${esc(p.detalle)}</small><div class="precio">$${p.precio}</div><div class="cant"><button data-m="${p.id}" aria-label="Quitar ${esc(p.nombre)}">−</button><b>${carro[p.id]||0}</b><button data-p="${p.id}" aria-label="Agregar ${esc(p.nombre)}">+</button></div></div>
+${carro[p.id]?`<input data-nota="${p.id}" maxlength="80" placeholder="Comentario: sin cebolla, bien cocida..." value="${esc(notas[p.id]||'')}">`:''}</article>`).join('')}
+<small>Precios sujetos a confirmación con su mesero.</small>
+<div class="pie"><button id="pedir"></button></div>`;
+$('#nom').oninput=e=>{nombre=e.target.value;boton()};
+app.querySelectorAll('[data-nota]').forEach(i=>i.oninput=()=>notas[i.dataset.nota]=i.value);
+$('#pedir').onclick=enviar;abierta()}
+async function enviar(){
+if(enviando)return;enviando=true;error='';aviso='';boton();
+try{const r=await api('/rest/v1/rpc/ve_pedir',{p_mesa:mesa,p_quien:nombre.trim(),p_items:items().map(i=>({id:i.id,n:i.n,nota:i.nota}))});
+aviso=r.sumada?'Listo, se sumó a la orden de la mesa.':'Listo, su pedido ya llegó a cocina.';carro={};notas={};nombre=''}
+catch(e){error=e.estado?e.message:'No se pudo enviar. Revise su conexión o llame al mesero.'}
+enviando=false;pintar();scrollTo(0,0);estado()}
+app.onclick=e=>{const b=e.target.closest('button');if(!b||!dentro)return;const x=b.dataset;
+if(x.cat!==undefined)cat=x.cat;else if(x.p)carro[x.p]=Math.min(20,(carro[x.p]||0)+1);else if(x.m)carro[x.m]=Math.max(0,(carro[x.m]||0)-1);else return;aviso='';error='';pintar()};
+setInterval(()=>{if(dentro&&!document.hidden)estado()},8000);
+bienvenida();
+})();
 </script></body></html>
